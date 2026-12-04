@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # The script has no dependencies; keep only the CI actions up to date
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
