@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         FapHouse Premium Video Hider
 // @namespace    http://tampermonkey.net/
-// @version      1.11
-// @description  Hide premium, paid, VR, ignored, blocked channels and watched videos from feed
+// @version      1.12
+// @description  Hide premium, paid, Ultra, VR, ignored, blocked channels and watched videos from feed
 // @author       Common-Fool
 // @license      MIT
 // @homepageURL  https://github.com/Common-Fool/Faphouse-cleaner
@@ -24,6 +24,7 @@
 
     let hidePremium = GM_getValue('hidePremium', true);
     let hidePaid = GM_getValue('hidePaid', true);
+    let hideUltra = GM_getValue('hideUltra', false);
     let hideVR = GM_getValue('hideVR', false);
     let hideIgnored = GM_getValue('hideIgnored', true);
     let hideBlockedChannels = GM_getValue('hideBlockedChannels', true);
@@ -63,6 +64,7 @@
     const toggleKeys = {
         hidePremium:        v => { hidePremium = v; },
         hidePaid:           v => { hidePaid = v; },
+        hideUltra:          v => { hideUltra = v; },
         hideVR:             v => { hideVR = v; },
         hideIgnored:        v => { hideIgnored = v; },
         hideBlockedChannels:v => { hideBlockedChannels = v; },
@@ -75,6 +77,7 @@
     const toggleDefs = [
         { id: 'fhc-premium-toggle',          countId: 'fhc-cnt-premium',  key: 'hidePremium',         label: 'Premium',        get: () => hidePremium },
         { id: 'fhc-paid-toggle',             countId: 'fhc-cnt-paid',     key: 'hidePaid',            label: 'Paid',           get: () => hidePaid },
+        { id: 'fhc-ultra-toggle',            countId: 'fhc-cnt-ultra',    key: 'hideUltra',           label: 'Ultra',          get: () => hideUltra },
         { id: 'fhc-vr-toggle',               countId: 'fhc-cnt-vr',       key: 'hideVR',              label: 'VR',             get: () => hideVR },
         { id: 'fhc-ignored-toggle',          countId: 'fhc-cnt-ignored',  key: 'hideIgnored',         label: 'Ignored',        get: () => hideIgnored },
         { id: 'fhc-blocked-channels-toggle', countId: 'fhc-cnt-channels', key: 'hideBlockedChannels', label: 'Channels',       get: () => hideBlockedChannels },
@@ -810,7 +813,7 @@
 
     function filterVideos() {
         const videos = document.querySelectorAll('.thumb.tv');
-        let hiddenPremium = 0, hiddenPaid = 0, hiddenVR = 0;
+        let hiddenPremium = 0, hiddenPaid = 0, hiddenUltra = 0, hiddenVR = 0;
         let hiddenIgnored = 0, hiddenByChannel = 0, hiddenWatched = 0;
 
         videos.forEach(video => {
@@ -821,6 +824,7 @@
 
             const isPremium = video.querySelector('.btn_square-fan');
             const isPaid = video.querySelector('.btn_square-vod');
+            const isUltra = video.querySelector('.ultra-label');
             const isVR = video.querySelector('.vr-label');
             const isIgnored = ignoredIds.has(videoId);
             const isWatched = (videoCode && watchedCodes.has(videoCode)) || watchedIds.has(videoId);
@@ -832,6 +836,7 @@
 
             if (isPremium && hidePremium)              { shouldHide = true; hideReason = 'premium'; }
             else if (isPaid && hidePaid)                { shouldHide = true; hideReason = 'paid'; }
+            else if (isUltra && hideUltra)              { shouldHide = true; hideReason = 'ultra'; }
             else if (isVR && hideVR)                    { shouldHide = true; hideReason = 'vr'; }
             else if (isIgnored && hideIgnored)          { shouldHide = true; hideReason = 'ignored'; }
             else if (isChannelBlocked && hideBlockedChannels) { shouldHide = true; hideReason = 'channel'; }
@@ -841,6 +846,7 @@
                 video.classList.add('fhc-hidden');
                 if (hideReason === 'premium') hiddenPremium++;
                 else if (hideReason === 'paid') hiddenPaid++;
+                else if (hideReason === 'ultra') hiddenUltra++;
                 else if (hideReason === 'vr') hiddenVR++;
                 else if (hideReason === 'ignored') hiddenIgnored++;
                 else if (hideReason === 'channel') hiddenByChannel++;
@@ -855,7 +861,7 @@
         });
 
         applyAdsVisibility();
-        updateStats(hiddenPremium, hiddenPaid, hiddenVR, hiddenIgnored, hiddenByChannel, hiddenWatched);
+        updateStats(hiddenPremium, hiddenPaid, hiddenUltra, hiddenVR, hiddenIgnored, hiddenByChannel, hiddenWatched);
     }
 
     function applyAdsVisibility() {
@@ -865,13 +871,14 @@
         if (el) el.textContent = hideAds ? document.querySelectorAll(AD_SELECTOR).length : 0;
     }
 
-    function updateStats(hiddenPremium, hiddenPaid, hiddenVR, hiddenIgnored, hiddenByChannel, hiddenWatched) {
-        const total = hiddenPremium + hiddenPaid + hiddenVR + hiddenIgnored + hiddenByChannel + hiddenWatched;
+    function updateStats(hiddenPremium, hiddenPaid, hiddenUltra, hiddenVR, hiddenIgnored, hiddenByChannel, hiddenWatched) {
+        const total = hiddenPremium + hiddenPaid + hiddenUltra + hiddenVR + hiddenIgnored + hiddenByChannel + hiddenWatched;
 
         const counts = {
             'fhc-cnt-total':    total,
             'fhc-cnt-premium':  hiddenPremium,
             'fhc-cnt-paid':     hiddenPaid,
+            'fhc-cnt-ultra':    hiddenUltra,
             'fhc-cnt-vr':       hiddenVR,
             'fhc-cnt-ignored':  hiddenIgnored,
             'fhc-cnt-channels': hiddenByChannel,

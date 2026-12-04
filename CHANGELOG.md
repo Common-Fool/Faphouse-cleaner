@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.12 — 2026-12-04
+- New **Ultra** filter: hides videos with the Ultra badge. Off by default ([#1](https://github.com/Common-Fool/Faphouse-cleaner/issues/1)).
+
 ## 1.11 — 2026-10-26
 - Added `@license MIT` to the script header. No functional changes.
 
