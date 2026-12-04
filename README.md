@@ -96,6 +96,10 @@ If the script is useful to you, you can support its development:
 
 - The script relies on FapHouse's page markup. If the site changes its layout, some filters may stop working until the script is updated. Please [open an issue](https://github.com/Common-Fool/Faphouse-cleaner/issues) if that happens.
 
+## Other scripts
+
+- [Pornhub Cleaner](https://github.com/Common-Fool/Pornhub-cleaner): the same idea for Pornhub. Hides watched, ignored, too short or too long videos and blocked channels, keeps its own watch history and makes thumbnails bigger.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
