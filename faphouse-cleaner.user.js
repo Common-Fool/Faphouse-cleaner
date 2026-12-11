@@ -1,8 +1,32 @@
 // ==UserScript==
-// @name         FapHouse Premium Video Hider
+// @name         FapHouse Premium Video Hider
+// @name:ru      FapHouse — скрыть премиум, платные, Ultra и VR видео
+// @name:uk      FapHouse — приховати преміум, платні, Ultra і VR відео
+// @name:de      FapHouse – Premium-, Bezahl-, Ultra- und VR-Videos ausblenden
+// @name:es      FapHouse – oculta vídeos premium, de pago, Ultra y VR
+// @name:pt-BR   FapHouse – oculte vídeos premium, pagos, Ultra e VR
+// @name:fr      FapHouse – masquer les vidéos premium, payantes, Ultra et VR
+// @name:it      FapHouse – nascondi i video premium, a pagamento, Ultra e VR
+// @name:pl      FapHouse – ukryj filmy premium, płatne, Ultra i VR
+// @name:tr      FapHouse – premium, ücretli, Ultra ve VR videoları gizle
+// @name:ja      FapHouse – プレミアム・有料・Ultra・VR 動画を非表示
+// @name:zh-CN   FapHouse – 隐藏高级、付费、Ultra 和 VR 视频
+// @name:ko      FapHouse – 프리미엄, 유료, Ultra, VR 동영상 숨기기
 // @namespace    http://tampermonkey.net/
-// @version      1.12
-// @description  Hide premium, paid, Ultra, VR, ignored, blocked channels and watched videos from feed
+// @version      1.13
+// @description  Clean up the FapHouse feed: hide premium, paid, Ultra and VR videos, watched and ignored videos, blocked channels and ads. Controlled from a small panel.
+// @description:ru Чистит ленту FapHouse: скрывает премиум, платные, Ultra и VR видео, просмотренные и игнорируемые видео, заблокированные каналы и рекламу. Всё настраивается в маленькой панели.
+// @description:uk Очищає стрічку FapHouse: приховує преміум, платні, Ultra і VR відео, переглянуті та ігноровані відео, заблоковані канали й рекламу. Усе налаштовується в маленькій панелі.
+// @description:de Räumt den FapHouse-Feed auf: blendet Premium-, Bezahl-, Ultra- und VR-Videos, gesehene und ignorierte Videos, blockierte Kanäle und Werbung aus. Gesteuert über ein kleines Panel.
+// @description:es Limpia el feed de FapHouse: oculta vídeos premium, de pago, Ultra y VR, vídeos vistos e ignorados, canales bloqueados y anuncios. Todo se controla desde un pequeño panel.
+// @description:pt-BR Limpa o feed do FapHouse: oculta vídeos premium, pagos, Ultra e VR, vídeos assistidos e ignorados, canais bloqueados e anúncios. Tudo é controlado por um pequeno painel.
+// @description:fr Nettoie le flux FapHouse : masque les vidéos premium, payantes, Ultra et VR, les vidéos vues et ignorées, les chaînes bloquées et les publicités. Tout se règle dans un petit panneau.
+// @description:it Ripulisce il feed di FapHouse: nasconde i video premium, a pagamento, Ultra e VR, i video già visti e ignorati, i canali bloccati e la pubblicità. Tutto si controlla da un piccolo pannello.
+// @description:pl Porządkuje listę filmów na FapHouse: ukrywa filmy premium, płatne, Ultra i VR, obejrzane i ignorowane filmy, zablokowane kanały i reklamy. Wszystko z małego panelu.
+// @description:tr FapHouse akışını temizler: premium, ücretli, Ultra ve VR videoları, izlenen ve yok sayılan videoları, engellenen kanalları ve reklamları gizler. Her şey küçük bir panelden yönetilir.
+// @description:ja FapHouse のフィードを整理します。プレミアム、有料、Ultra、VR 動画、視聴済みや無視した動画、ブロックしたチャンネル、広告を非表示にします。小さなパネルで操作できます。
+// @description:zh-CN 清理 FapHouse 视频流：隐藏高级、付费、Ultra 和 VR 视频，已看过和已忽略的视频，已屏蔽的频道以及广告。全部通过一个小面板控制。
+// @description:ko FapHouse 피드를 정리합니다. 프리미엄, 유료, Ultra, VR 동영상, 시청한 동영상과 무시한 동영상, 차단한 채널, 광고를 숨깁니다. 작은 패널에서 모두 설정할 수 있습니다.
 // @author       Common-Fool
 // @license      MIT
 // @homepageURL  https://github.com/Common-Fool/Faphouse-cleaner

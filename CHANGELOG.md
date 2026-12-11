@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.13 — 2026-12-11
+- The script's name and description are now also in Russian, Ukrainian, German, Spanish, Portuguese (Brazil), French, Italian, Polish, Turkish, Japanese, Chinese (Simplified) and Korean. Sleazy Fork and userscript managers show them in the reader's language. No changes in behavior.
+
 ## 1.12 — 2026-12-04
 - New **Ultra** filter: hides videos with the Ultra badge. Off by default ([#1](https://github.com/Common-Fool/Faphouse-cleaner/issues/1)).
 

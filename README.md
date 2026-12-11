@@ -2,7 +2,7 @@
 
 📢 Updates and new projects: [Telegram channel](https://t.me/common_fool)
 
-A userscript that cleans up the FapHouse video feed. It hides premium, paid, Ultra and VR videos, videos and channels you've chosen to ignore, videos you've already watched, and ad blocks. You control all of it from a small panel in the corner of the page.
+A free, open-source userscript for Tampermonkey and Violentmonkey that cleans up the FapHouse video feed. It hides premium, paid, Ultra and VR videos, videos and channels you've chosen to ignore, videos you've already watched, and ad blocks. You control all of it from a small panel in the corner of the page.
 
 <p align="center">
   <img src="screenshots/panel.png" alt="FapHouse Cleaner control panel" width="228">
@@ -74,6 +74,20 @@ In each window you can open an entry, remove a single entry, or clear the whole 
 - **Infinite scroll support**: newly loaded videos are filtered as they appear.
 - **Local storage only**: all data is kept in your userscript manager's storage and never leaves your browser.
 - **Donation reminder**: about once a week a small banner in the bottom-left corner suggests supporting the project. Closing it or following one of its links hides it for another week. You can also open it any time with **Support the project** in the panel.
+
+## FAQ
+
+**How do I hide premium videos on FapHouse?**
+Install the script. The **Premium** and **Paid** filters are on by default, so videos that need a subscription and pay-per-view videos disappear from the feed right away. Ultra and VR videos have their own checkboxes.
+
+**How do I hide videos I've already watched?**
+The **Watched** filter is on by default: every video you open is remembered and hidden later. To also hide videos you watched before installing the script, import your browser history.
+
+**How do I block a channel?**
+Hover over the channel name under a thumbnail and click the small ✕ next to it.
+
+**Is it free? Does it collect any data?**
+It is free and open source under the MIT license. The script makes no network requests of its own, and all its lists stay in your userscript manager's storage.
 
 ## Support the project
 
