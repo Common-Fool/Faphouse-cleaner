@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         FapHouse Premium Video Hider
+// @name         FapHouse Premium Video Hider
 // @name:ru      FapHouse — скрыть премиум, платные, Ultra и VR видео
 // @name:uk      FapHouse — приховати преміум, платні, Ultra і VR відео
 // @name:de      FapHouse – Premium-, Bezahl-, Ultra- und VR-Videos ausblenden
@@ -13,7 +13,7 @@
 // @name:zh-CN   FapHouse – 隐藏高级、付费、Ultra 和 VR 视频
 // @name:ko      FapHouse – 프리미엄, 유료, Ultra, VR 동영상 숨기기
 // @namespace    http://tampermonkey.net/
-// @version      1.13
+// @version      1.14
 // @description  Clean up the FapHouse feed: hide premium, paid, Ultra and VR videos, watched and ignored videos, blocked channels and ads. Controlled from a small panel.
 // @description:ru Чистит ленту FapHouse: скрывает премиум, платные, Ultra и VR видео, просмотренные и игнорируемые видео, заблокированные каналы и рекламу. Всё настраивается в маленькой панели.
 // @description:uk Очищає стрічку FapHouse: приховує преміум, платні, Ultra і VR відео, переглянуті та ігноровані відео, заблоковані канали й рекламу. Усе налаштовується в маленькій панелі.
@@ -81,8 +81,6 @@
         blockedNames = new Set(blockedChannels.map(c => c.name).filter(Boolean));
     }
 
-    rebuildLookups();
-
     // ==================== Cross-tab sync ====================
 
     const toggleKeys = {
@@ -143,7 +141,25 @@
     ];
 
     // QR code for the Monobank jar link
-    const DONATE_QR_PATH = 'M0 0h7v1H0zM8 0h4v1H8zM15 0h2v1H15zM19 0h2v1H19zM22 0h7v1H22zM0 1h1v1H0zM6 1h1v1H6zM8 1h6v1H8zM16 1h3v1H16zM20 1h1v1H20zM22 1h1v1H22zM28 1h1v1H28zM0 2h1v1H0zM2 2h3v1H2zM6 2h1v1H6zM10 2h1v1H10zM12 2h1v1H12zM14 2h1v1H14zM16 2h1v1H16zM18 2h1v1H18zM20 2h1v1H20zM22 2h1v1H22zM24 2h3v1H24zM28 2h1v1H28zM0 3h1v1H0zM2 3h3v1H2zM6 3h1v1H6zM8 3h4v1H8zM17 3h1v1H17zM19 3h1v1H19zM22 3h1v1H22zM24 3h3v1H24zM28 3h1v1H28zM0 4h1v1H0zM2 4h3v1H2zM6 4h1v1H6zM9 4h1v1H9zM14 4h1v1H14zM17 4h1v1H17zM19 4h2v1H19zM22 4h1v1H22zM24 4h3v1H24zM28 4h1v1H28zM0 5h1v1H0zM6 5h1v1H6zM9 5h4v1H9zM14 5h1v1H14zM16 5h1v1H16zM19 5h2v1H19zM22 5h1v1H22zM28 5h1v1H28zM0 6h7v1H0zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM16 6h1v1H16zM18 6h1v1H18zM20 6h1v1H20zM22 6h7v1H22zM8 7h2v1H8zM11 7h5v1H11zM17 7h4v1H17zM0 8h1v1H0zM2 8h2v1H2zM5 8h3v1H5zM9 8h2v1H9zM13 8h1v1H13zM17 8h1v1H17zM22 8h1v1H22zM25 8h1v1H25zM27 8h2v1H27zM2 9h1v1H2zM4 9h2v1H4zM10 9h1v1H10zM12 9h1v1H12zM17 9h6v1H17zM24 9h1v1H24zM28 9h1v1H28zM0 10h1v1H0zM3 10h2v1H3zM6 10h1v1H6zM9 10h2v1H9zM12 10h1v1H12zM14 10h1v1H14zM18 10h1v1H18zM20 10h4v1H20zM26 10h2v1H26zM0 11h1v1H0zM3 11h1v1H3zM8 11h2v1H8zM11 11h1v1H11zM13 11h1v1H13zM16 11h1v1H16zM18 11h1v1H18zM20 11h1v1H20zM23 11h1v1H23zM28 11h1v1H28zM1 12h6v1H1zM10 12h2v1H10zM15 12h1v1H15zM17 12h1v1H17zM19 12h1v1H19zM25 12h2v1H25zM0 13h1v1H0zM5 13h1v1H5zM8 13h8v1H8zM19 13h1v1H19zM22 13h1v1H22zM26 13h3v1H26zM0 14h1v1H0zM2 14h1v1H2zM5 14h3v1H5zM9 14h1v1H9zM11 14h1v1H11zM14 14h1v1H14zM16 14h2v1H16zM19 14h3v1H19zM24 14h1v1H24zM26 14h3v1H26zM1 15h3v1H1zM5 15h1v1H5zM8 15h1v1H8zM11 15h1v1H11zM13 15h1v1H13zM16 15h1v1H16zM18 15h1v1H18zM23 15h1v1H23zM27 15h1v1H27zM2 16h3v1H2zM6 16h2v1H6zM10 16h1v1H10zM15 16h1v1H15zM18 16h1v1H18zM20 16h2v1H20zM23 16h3v1H23zM27 16h1v1H27zM1 17h1v1H1zM4 17h2v1H4zM7 17h2v1H7zM11 17h3v1H11zM15 17h1v1H15zM20 17h1v1H20zM23 17h1v1H23zM25 17h3v1H25zM0 18h1v1H0zM2 18h2v1H2zM5 18h2v1H5zM9 18h1v1H9zM11 18h1v1H11zM15 18h1v1H15zM18 18h1v1H18zM22 18h3v1H22zM26 18h1v1H26zM4 19h2v1H4zM9 19h1v1H9zM11 19h1v1H11zM16 19h7v1H16zM26 19h1v1H26zM1 20h3v1H1zM5 20h2v1H5zM9 20h5v1H9zM17 20h10v1H17zM8 21h3v1H8zM12 21h3v1H12zM20 21h1v1H20zM24 21h5v1H24zM0 22h7v1H0zM8 22h2v1H8zM11 22h3v1H11zM16 22h1v1H16zM19 22h2v1H19zM22 22h1v1H22zM24 22h2v1H24zM27 22h1v1H27zM0 23h1v1H0zM6 23h1v1H6zM8 23h4v1H8zM20 23h1v1H20zM24 23h2v1H24zM27 23h2v1H27zM0 24h1v1H0zM2 24h3v1H2zM6 24h1v1H6zM9 24h1v1H9zM14 24h1v1H14zM17 24h2v1H17zM20 24h5v1H20zM26 24h2v1H26zM0 25h1v1H0zM2 25h3v1H2zM6 25h1v1H6zM8 25h1v1H8zM11 25h1v1H11zM13 25h4v1H13zM19 25h1v1H19zM21 25h1v1H21zM23 25h3v1H23zM28 25h1v1H28zM0 26h1v1H0zM2 26h3v1H2zM6 26h1v1H6zM8 26h1v1H8zM11 26h1v1H11zM16 26h3v1H16zM20 26h1v1H20zM23 26h1v1H23zM26 26h1v1H26zM28 26h1v1H28zM0 27h1v1H0zM6 27h1v1H6zM9 27h1v1H9zM11 27h1v1H11zM13 27h2v1H13zM16 27h1v1H16zM20 27h1v1H20zM22 27h2v1H22zM25 27h1v1H25zM27 27h1v1H27zM0 28h7v1H0zM8 28h1v1H8zM10 28h2v1H10zM14 28h1v1H14zM16 28h1v1H16zM19 28h2v1H19zM22 28h2v1H22zM25 28h1v1H25zM27 28h1v1H27z';
+    const DONATE_QR = '1fde337f105f9d411745555d175e0a5d17484b5d104f53411fd5557f001bef0016ec884b05850fd1134d45e6121a95210fc62a0c109fe24714ea5b970e929422076425ba09b3a12e16ca2474018a1fc40ecf8ffc001dc11f1fdb935a105e011b17484df61752f2b917521d25104ad16a1fd6536a';
+
+    // SVG path of a QR code given as rows of 29 modules, 8 hex digits a row with the
+    // leftmost module in the highest bit: one rectangle per run of dark modules
+    function qrPath(hex) {
+        let path = '';
+        for (let y = 0; y * 8 < hex.length; y++) {
+            const row = parseInt(hex.substr(y * 8, 8), 16);
+            const dark = x => x < 29 && (row >> (28 - x)) & 1;
+            for (let x = 0; x < 29; x++) {
+                if (!dark(x)) continue;
+                let w = 1;
+                while (dark(x + w)) w++;
+                path += `M${x} ${y}h${w}v1H${x}z`;
+                x += w;
+            }
+        }
+        return path;
+    }
 
     // ==================== Utilities ====================
 
@@ -172,558 +188,210 @@
         return url ? url.split('#')[0].split('?')[0] : '';
     }
 
+    // ==================== Stored entries ====================
+
+    // Entries keep only what can't be worked out again: a video with a code needs no
+    // link, since '/videos/<code>' opens it; stand-in titles aren't kept; dates are kept
+    // to the second ('2026-12-12T08:50:00Z')
+    const STAND_IN_TITLES = new Set(['Untitled', 'Imported from history']);
+
+    function storedDate(value) {
+        const time = value ? Date.parse(value) : NaN;
+        return new Date(isNaN(time) ? Date.now() : time).toISOString().replace(/\.\d+Z$/, 'Z');
+    }
+
+    function videoEntry({ id, code, title, url, date }) {
+        const entry = {};
+        if (id) entry.id = id;
+        if (code) entry.code = code;
+        title = typeof title === 'string' ? title.trim() : '';
+        if (title && !STAND_IN_TITLES.has(title)) entry.title = title;
+        if (!code && url) entry.url = cleanUrl(url);
+        entry.date = storedDate(date);
+        return entry;
+    }
+
+    function channelEntry({ name, url, date }) {
+        return { name, url: cleanUrl(url), date: storedDate(date) };
+    }
+
+    function videoLink(entry) {
+        return entry.code ? `/videos/${entry.code}` : (entry.url || '');
+    }
+
+    // Videos imported from the browser history come without an id
+    function videoTitle(entry) {
+        return entry.title || (entry.id ? 'Untitled' : 'Imported from history');
+    }
+
     // ==================== Styles ====================
 
     GM_addStyle(`
-        .fhc-hidden {
+        .fhc-hidden { display: none !important; }
+        html.fhc-hide-ads .header-banner, html.fhc-hide-ads .moments-main-page, html.fhc-hide-ads .exclusive-scenes-section__container {
             display: none !important;
         }
-
-        html.fhc-hide-ads .header-banner,
-        html.fhc-hide-ads .moments-main-page,
-        html.fhc-hide-ads .exclusive-scenes-section__container {
-            display: none !important;
-        }
-
         #fhc-control-panel {
-            position: fixed;
-            bottom: 8px;
-            right: 8px;
-            width: 152px;
-            max-height: calc(100vh - 16px);
-            overflow-y: auto;
-            box-sizing: border-box;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 6px;
-            padding: 7px 8px;
-            z-index: 9999;
-            color: #fff;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 11px;
-            line-height: 1.3;
-            text-align: left;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+            position: fixed; bottom: 8px; right: 8px; width: 152px; max-height: calc(100vh - 16px); overflow-y: auto;
+            box-sizing: border-box; background: #1a1a1a; border: 1px solid #333; border-radius: 6px; padding: 7px 8px;
+            z-index: 9999; color: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.3;
+            text-align: left; box-shadow: 0 3px 10px rgba(0,0,0,0.5);
         }
-
-        #fhc-control-panel * {
-            box-sizing: border-box;
-            text-align: left;
-        }
-
+        #fhc-control-panel * { box-sizing: border-box; text-align: left; }
         #fhc-control-panel h3 {
-            margin: 0;
-            padding: 0;
-            font-size: 11px;
-            font-weight: bold;
-            color: #00d4ff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
+            margin: 0; padding: 0; font-size: 11px; font-weight: bold; color: #00d4ff; display: flex;
+            justify-content: space-between; align-items: center; gap: 6px; white-space: nowrap;
         }
-
         #fhc-control-panel h3 .fhc-collapse-btn {
-            background: none;
-            border: none;
-            color: #00d4ff;
-            font-size: 10px;
-            font-family: inherit;
-            cursor: pointer;
-            padding: 0;
-            margin: 0;
-            line-height: 1;
+            background: none; border: none; color: #00d4ff; font-size: 10px; font-family: inherit; cursor: pointer;
+            padding: 0; margin: 0; line-height: 1;
         }
-
-        #fhc-control-panel h3 .fhc-collapse-btn:hover {
-            color: #fff;
-        }
-
-        #fhc-panel-body {
-            margin-top: 6px;
-        }
-
+        #fhc-control-panel h3 .fhc-collapse-btn:hover { color: #fff; }
+        #fhc-panel-body { margin-top: 6px; }
         .fhc-head-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 8px;
-            font-size: 10px;
-            color: #7a7a7a;
-            padding: 0 0 3px 18px;
-            margin: 0 0 3px 0;
-            border-bottom: 1px solid #2a2a2a;
+            display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 10px;
+            color: #7a7a7a; padding: 0 0 3px 18px; margin: 0 0 3px 0; border-bottom: 1px solid #2a2a2a;
         }
-
         .fhc-toggle {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin: 0;
-            padding: 2px 0;
-            cursor: pointer;
+            display: flex; align-items: center; gap: 6px; margin: 0; padding: 2px 0; cursor: pointer;
             user-select: none;
         }
-
-        .fhc-toggle_master {
-            padding-bottom: 4px;
-            margin-bottom: 3px;
-            border-bottom: 1px solid #2a2a2a;
-        }
-
+        .fhc-toggle_master { padding-bottom: 4px; margin-bottom: 3px; border-bottom: 1px solid #2a2a2a; }
         .fhc-toggle label {
-            cursor: pointer;
-            font-size: 11px;
-            font-family: inherit;
-            line-height: 1.2;
-            flex: 1;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            cursor: pointer; font-size: 11px; font-family: inherit; line-height: 1.2; flex: 1; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis;
         }
-
-        .fhc-toggle_master label {
-            color: #ddd;
-        }
-
+        .fhc-toggle_master label { color: #ddd; }
         #fhc-control-panel .fhc-count {
-            flex: 0 0 auto;
-            min-width: 16px;
-            font-size: 11px;
-            color: #9a9a9a;
-            text-align: right;
+            flex: 0 0 auto; min-width: 16px; font-size: 11px; color: #9a9a9a; text-align: right;
         }
-
-        #fhc-control-panel .fhc-toggle_master .fhc-count {
-            color: #00d4ff;
-            font-weight: bold;
-        }
-
+        #fhc-control-panel .fhc-toggle_master .fhc-count { color: #00d4ff; font-weight: bold; }
         #fhc-control-panel input[type="checkbox"] {
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            flex: 0 0 auto;
-            width: 12px;
-            height: 12px;
-            margin: 0;
-            padding: 0;
-            border: 1px solid #555;
-            border-radius: 2px;
-            background: #101010;
-            cursor: pointer;
-            position: relative;
+            appearance: none; -webkit-appearance: none; -moz-appearance: none; flex: 0 0 auto; width: 12px;
+            height: 12px; margin: 0; padding: 0; border: 1px solid #555; border-radius: 2px; background: #101010;
+            cursor: pointer; position: relative;
         }
-
-        #fhc-control-panel input[type="checkbox"]:hover {
-            border-color: #00d4ff;
-        }
-
-        #fhc-control-panel input[type="checkbox"]:checked {
-            background: #00d4ff;
-            border-color: #00d4ff;
-        }
-
+        #fhc-control-panel input[type="checkbox"]:hover { border-color: #00d4ff; }
+        #fhc-control-panel input[type="checkbox"]:checked { background: #00d4ff; border-color: #00d4ff; }
         #fhc-control-panel input[type="checkbox"]:checked::after {
-            content: '';
-            position: absolute;
-            left: 3px;
-            top: 0px;
-            width: 3px;
-            height: 7px;
-            border: solid #101010;
-            border-width: 0 2px 2px 0;
-            transform: rotate(45deg);
+            content: ''; position: absolute; left: 3px; top: 0px; width: 3px; height: 7px; border: solid #101010;
+            border-width: 0 2px 2px 0; transform: rotate(45deg);
         }
-
-        #fhc-control-panel input[type="checkbox"]:indeterminate {
-            background: #101010;
-            border-color: #00d4ff;
-        }
-
+        #fhc-control-panel input[type="checkbox"]:indeterminate { background: #101010; border-color: #00d4ff; }
         #fhc-control-panel input[type="checkbox"]:indeterminate::after {
-            content: '';
-            position: absolute;
-            left: 2px;
-            top: 2px;
-            width: 6px;
-            height: 6px;
-            border-radius: 1px;
+            content: ''; position: absolute; left: 2px; top: 2px; width: 6px; height: 6px; border-radius: 1px;
             background: #00d4ff;
         }
-
-        #fhc-lists-block {
-            margin-top: 6px;
-            padding-top: 5px;
-            border-top: 1px solid #2a2a2a;
-        }
-
+        #fhc-lists-block { margin-top: 6px; padding-top: 5px; border-top: 1px solid #2a2a2a; }
         .fhc-btn {
-            background: #00d4ff;
-            color: #000;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 12px;
-            margin-top: 10px;
-            width: 100%;
-            font-weight: bold;
+            background: #00d4ff; color: #000; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer;
+            font-size: 12px; margin-top: 10px; width: 100%; font-weight: bold;
         }
-
-        .fhc-btn:hover {
-            background: #00b8e6;
-        }
-
+        .fhc-btn:hover { background: #00b8e6; }
         .fhc-list-link {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 8px;
-            background: none;
-            border: none;
-            width: 100%;
-            text-align: left;
-            color: #7a7a7a;
-            font-size: 10px;
-            font-family: inherit;
-            padding: 2px 0;
-            margin: 0;
-            cursor: pointer;
-            transition: color 0.2s;
+            display: flex; justify-content: space-between; align-items: baseline; gap: 8px; background: none;
+            border: none; width: 100%; text-align: left; color: #7a7a7a; font-size: 10px; font-family: inherit;
+            padding: 2px 0; margin: 0; cursor: pointer; transition: color 0.2s;
         }
-
-        .fhc-list-link:hover {
-            color: #00d4ff;
-        }
-
-        .fhc-list-link span {
-            color: #00d4ff;
-        }
-
+        .fhc-list-link:hover { color: #00d4ff; }
+        .fhc-list-link span { color: #00d4ff; }
         .fhc-ignore-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 64px;
-            height: 64px;
-            background: rgba(0, 0, 0, 0.5);
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            cursor: pointer;
-            opacity: 0;
-            transition: opacity 0.2s, background 0.2s;
-            z-index: 100;
-            display: flex;
-            align-items: center;
+            position: absolute; top: 10px; right: 10px; width: 64px; height: 64px; background: rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(255, 255, 255, 0.3); border-radius: 50%; cursor: pointer; opacity: 0;
+            transition: opacity 0.2s, background 0.2s; z-index: 100; display: flex; align-items: center;
             justify-content: center;
         }
-
-        .thumb.tv:hover .fhc-ignore-btn {
-            opacity: 1;
+        .thumb.tv:hover .fhc-ignore-btn { opacity: 1; }
+        .fhc-ignore-btn:hover { background: rgba(0, 0, 0, 0.8); border-color: rgba(255, 255, 255, 0.6); }
+        .fhc-ignore-btn::before, .fhc-ignore-btn::after {
+            content: ''; position: absolute; width: 32px; height: 4px; background: #fff;
         }
-
-        .fhc-ignore-btn:hover {
-            background: rgba(0, 0, 0, 0.8);
-            border-color: rgba(255, 255, 255, 0.6);
-        }
-
-        .fhc-ignore-btn::before,
-        .fhc-ignore-btn::after {
-            content: '';
-            position: absolute;
-            width: 32px;
-            height: 4px;
-            background: #fff;
-        }
-
         .fhc-ignore-btn::before { transform: rotate(45deg); }
         .fhc-ignore-btn::after { transform: rotate(-45deg); }
-
         .fhc-block-channel-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 18px;
-            height: 18px;
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            cursor: pointer;
-            margin-left: 6px;
-            opacity: 0;
-            transition: opacity 0.2s, background 0.2s;
-            vertical-align: middle;
-            position: relative;
+            display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
+            background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%;
+            cursor: pointer; margin-left: 6px; opacity: 0; transition: opacity 0.2s, background 0.2s;
+            vertical-align: middle; position: relative;
         }
-
-        .t-ti:hover .fhc-block-channel-btn {
-            opacity: 1;
+        .t-ti:hover .fhc-block-channel-btn { opacity: 1; }
+        .fhc-block-channel-btn:hover { background: rgba(0, 0, 0, 0.8); border-color: rgba(255, 255, 255, 0.6); }
+        .fhc-block-channel-btn::before, .fhc-block-channel-btn::after {
+            content: ''; position: absolute; width: 10px; height: 1.5px; background: #fff;
         }
-
-        .fhc-block-channel-btn:hover {
-            background: rgba(0, 0, 0, 0.8);
-            border-color: rgba(255, 255, 255, 0.6);
-        }
-
-        .fhc-block-channel-btn::before,
-        .fhc-block-channel-btn::after {
-            content: '';
-            position: absolute;
-            width: 10px;
-            height: 1.5px;
-            background: #fff;
-        }
-
         .fhc-block-channel-btn::before { transform: rotate(45deg); }
         .fhc-block-channel-btn::after { transform: rotate(-45deg); }
-
         .fhc-modal {
-            position: fixed !important;
-            top: 0 !important;
-            left: 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background: rgba(0, 0, 0, 0.8) !important;
-            z-index: 999998 !important;
-            display: none !important;
-            align-items: center !important;
-            justify-content: center !important;
-            visibility: hidden !important;
-            pointer-events: none !important;
+            position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important;
+            height: 100% !important; background: rgba(0, 0, 0, 0.8) !important; z-index: 999998 !important;
+            display: none !important; align-items: center !important; justify-content: center !important;
+            visibility: hidden !important; pointer-events: none !important;
         }
-
         .fhc-modal.active {
-            display: flex !important;
-            visibility: visible !important;
-            pointer-events: auto !important;
+            display: flex !important; visibility: visible !important; pointer-events: auto !important;
         }
-
         .fhc-modal-content {
-            background: #1a1a1a !important;
-            border: 2px solid #333 !important;
-            border-radius: 8px !important;
-            padding: 20px !important;
-            max-width: 600px !important;
-            max-height: 80vh !important;
-            overflow-y: auto !important;
-            color: #fff !important;
-            z-index: 999999 !important;
-            pointer-events: auto !important;
-            position: relative !important;
+            background: #1a1a1a !important; border: 2px solid #333 !important; border-radius: 8px !important;
+            padding: 20px !important; max-width: 600px !important; max-height: 80vh !important;
+            overflow-y: auto !important; color: #fff !important; z-index: 999999 !important;
+            pointer-events: auto !important; position: relative !important;
         }
-
-        .fhc-modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .fhc-modal-header h2 {
-            margin: 0;
-            font-size: 18px;
-            color: #00d4ff;
-        }
-
+        .fhc-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .fhc-modal-header h2 { margin: 0; font-size: 18px; color: #00d4ff; }
         .fhc-modal-close {
-            background: #ff4444;
-            color: #fff;
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 18px;
-            line-height: 1;
+            background: #ff4444; color: #fff; border: none; width: 30px; height: 30px; border-radius: 50%;
+            cursor: pointer; font-size: 18px; line-height: 1;
         }
-
-        .fhc-modal-close:hover {
-            background: #ff6666;
-        }
-
-        .fhc-modal-actions {
-            margin-bottom: 15px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .fhc-modal-actions .fhc-btn {
-            margin-top: 0;
-            width: auto;
-        }
-
-        .fhc-ignored-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
+        .fhc-modal-close:hover { background: #ff6666; }
+        .fhc-modal-actions { margin-bottom: 15px; display: flex; gap: 10px; }
+        .fhc-modal-actions .fhc-btn { margin-top: 0; width: auto; }
+        .fhc-ignored-list { list-style: none; padding: 0; margin: 0; }
         .fhc-ignored-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px;
-            background: #252525;
-            margin-bottom: 8px;
-            border-radius: 4px;
+            display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #252525;
+            margin-bottom: 8px; border-radius: 4px;
         }
-
-        .fhc-ignored-item-title {
-            flex: 1;
-            font-size: 13px;
-            margin-right: 10px;
-        }
-
-        .fhc-ignored-item-title a {
-            color: #00d4ff;
-            text-decoration: none;
-        }
-
-        .fhc-ignored-item-title a:hover {
-            text-decoration: underline;
-        }
-
+        .fhc-ignored-item-title { flex: 1; font-size: 13px; margin-right: 10px; }
+        .fhc-ignored-item-title a { color: #00d4ff; text-decoration: none; }
+        .fhc-ignored-item-title a:hover { text-decoration: underline; }
         .fhc-remove-btn {
-            background: #ff4444;
-            color: #fff;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 4px;
-            cursor: pointer;
+            background: #ff4444; color: #fff; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;
             font-size: 11px;
         }
-
-        .fhc-remove-btn:hover {
-            background: #ff6666;
-        }
-
-        .fhc-empty-list {
-            text-align: center;
-            color: #888;
-            padding: 20px;
-        }
-
-        .fhc-list-link.fhc-support-link,
-        .fhc-list-link.fhc-support-link span {
-            color: #ff8fab;
-        }
-
-        .fhc-list-link.fhc-support-link:hover {
-            color: #ffb3c6;
-        }
-
+        .fhc-remove-btn:hover { background: #ff6666; }
+        .fhc-empty-list { text-align: center; color: #888; padding: 20px; }
+        .fhc-list-link.fhc-support-link, .fhc-list-link.fhc-support-link span { color: #ff8fab; }
+        .fhc-list-link.fhc-support-link:hover { color: #ffb3c6; }
         #fhc-donate {
-            position: fixed;
-            bottom: 8px;
-            left: 8px;
-            width: 250px;
-            box-sizing: border-box;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 6px;
-            padding: 10px 12px;
-            z-index: 9999;
-            color: #ddd;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 11px;
-            line-height: 1.4;
-            text-align: left;
+            position: fixed; bottom: 8px; left: 8px; width: 250px; box-sizing: border-box; background: #1a1a1a;
+            border: 1px solid #333; border-radius: 6px; padding: 10px 12px; z-index: 9999; color: #ddd;
+            font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.4; text-align: left;
             box-shadow: 0 3px 10px rgba(0,0,0,0.5);
         }
-
-        #fhc-donate * {
-            box-sizing: border-box;
-        }
-
-        #fhc-donate h4 {
-            margin: 0 18px 4px 0;
-            padding: 0;
-            font-size: 12px;
-            font-weight: bold;
-            color: #00d4ff;
-        }
-
-        #fhc-donate p {
-            margin: 0 0 8px 0;
-            padding: 0;
-            color: #aaa;
-        }
-
+        #fhc-donate * { box-sizing: border-box; }
+        #fhc-donate h4 { margin: 0 18px 4px 0; padding: 0; font-size: 12px; font-weight: bold; color: #00d4ff; }
+        #fhc-donate p { margin: 0 0 8px 0; padding: 0; color: #aaa; }
         .fhc-donate-close {
-            position: absolute;
-            top: 6px;
-            right: 8px;
-            background: none;
-            border: none;
-            color: #777;
-            font-size: 16px;
-            font-family: inherit;
-            line-height: 1;
-            cursor: pointer;
-            padding: 0;
+            position: absolute; top: 6px; right: 8px; background: none; border: none; color: #777; font-size: 16px;
+            font-family: inherit; line-height: 1; cursor: pointer; padding: 0;
         }
-
-        .fhc-donate-close:hover {
-            color: #fff;
-        }
-
-        .fhc-donate-row {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-        }
-
-        .fhc-donate-links {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
+        .fhc-donate-close:hover { color: #fff; }
+        .fhc-donate-row { display: flex; gap: 10px; align-items: flex-start; }
+        .fhc-donate-links { flex: 1; display: flex; flex-direction: column; gap: 5px; }
         #fhc-donate a.fhc-donate-link {
-            display: block;
-            padding: 4px 7px;
-            background: #252525;
-            border-radius: 4px;
-            color: #00d4ff;
-            font-weight: bold;
-            text-decoration: none;
+            display: block; padding: 4px 7px; background: #252525; border-radius: 4px; color: #00d4ff;
+            font-weight: bold; text-decoration: none;
         }
-
-        #fhc-donate a.fhc-donate-link:hover {
-            background: #303030;
-        }
-
-        #fhc-donate a.fhc-donate-link small {
-            display: block;
-            font-size: 9px;
-            font-weight: normal;
-            color: #888;
-        }
-
-        .fhc-donate-qr {
-            flex: 0 0 auto;
-            text-align: center;
-            font-size: 9px;
-            color: #888;
-        }
-
-        .fhc-donate-qr svg {
-            display: block;
-            width: 86px;
-            height: 86px;
-            margin-bottom: 2px;
-            border-radius: 3px;
-        }
+        #fhc-donate a.fhc-donate-link:hover { background: #303030; }
+        #fhc-donate a.fhc-donate-link small { display: block; font-size: 9px; font-weight: normal; color: #888; }
+        .fhc-donate-qr { flex: 0 0 auto; text-align: center; font-size: 9px; color: #888; }
+        .fhc-donate-qr svg { display: block; width: 86px; height: 86px; margin-bottom: 2px; border-radius: 3px; }
     `);
 
     // ==================== CRUD operations ====================
 
     function ignoreVideo(videoId, videoTitle, videoUrl) {
         if (ignoredIds.has(videoId)) return;
-        ignoredVideos.push({ id: videoId, title: videoTitle, url: cleanUrl(videoUrl), date: new Date().toISOString() });
+        ignoredVideos.push(videoEntry({ id: videoId, code: extractVideoCode(videoUrl), title: videoTitle, url: videoUrl }));
         GM_setValue('ignoredVideos', ignoredVideos);
         rebuildLookups();
         filterVideos();
@@ -739,7 +407,7 @@
 
     function blockChannel(channelName, channelUrl) {
         if (blockedNames.has(channelName)) return;
-        blockedChannels.push({ name: channelName, url: cleanUrl(channelUrl), date: new Date().toISOString() });
+        blockedChannels.push(channelEntry({ name: channelName, url: channelUrl }));
         GM_setValue('blockedChannels', blockedChannels);
         rebuildLookups();
         filterVideos();
@@ -756,7 +424,7 @@
     function markAsWatched(videoId, videoTitle, videoUrl) {
         const videoCode = extractVideoCode(videoUrl);
         if (watchedIds.has(videoId) || (videoCode && watchedCodes.has(videoCode))) return;
-        watchedVideos.push({ id: videoId, code: videoCode, title: videoTitle, url: cleanUrl(videoUrl), date: new Date().toISOString() });
+        watchedVideos.push(videoEntry({ id: videoId, code: videoCode, title: videoTitle, url: videoUrl }));
         GM_setValue('watchedVideos', watchedVideos);
         rebuildLookups();
     }
@@ -934,7 +602,16 @@
         }
     }
 
+    // The list windows are built the first time they open, not with every page
+    const modalViews = {
+        'fhc-ignored-modal':          { build: createIgnoredListModal,     update: updateIgnoredListModal },
+        'fhc-blocked-channels-modal': { build: createBlockedChannelsModal, update: updateBlockedChannelsModal },
+        'fhc-watched-modal':          { build: createWatchedListModal,     update: updateWatchedListModal },
+    };
+
     function openModal(modalId) {
+        const view = modalViews[modalId];
+        if (view && !document.getElementById(modalId)) view.build();
         const modal = document.getElementById(modalId);
         if (modal) {
             const content = modal.querySelector('.fhc-modal-content');
@@ -949,14 +626,7 @@
             }
 
             modal.classList.add('active');
-
-            if (modalId === 'fhc-ignored-modal') {
-                updateIgnoredListModal();
-            } else if (modalId === 'fhc-blocked-channels-modal') {
-                updateBlockedChannelsModal();
-            } else if (modalId === 'fhc-watched-modal') {
-                updateWatchedListModal();
-            }
+            view?.update();
         }
     }
 
@@ -999,13 +669,6 @@
             }
         });
 
-        updateIgnoredListModal();
-
-        setTimeout(() => {
-            modal.style.setProperty('display', 'none', 'important');
-            modal.style.setProperty('visibility', 'hidden', 'important');
-            modal.style.setProperty('pointer-events', 'none', 'important');
-        }, 100);
     }
 
     function createBlockedChannelsModal() {
@@ -1047,13 +710,6 @@
             }
         });
 
-        updateBlockedChannelsModal();
-
-        setTimeout(() => {
-            modal.style.setProperty('display', 'none', 'important');
-            modal.style.setProperty('visibility', 'hidden', 'important');
-            modal.style.setProperty('pointer-events', 'none', 'important');
-        }, 100);
     }
 
     function createWatchedListModal() {
@@ -1109,7 +765,13 @@
         exportBtn.style.background = '#4CAF50';
         exportBtn.textContent = '📤 Export';
         exportBtn.addEventListener('click', () => {
-            const data = JSON.stringify(watchedVideos, null, 2);
+            const data = JSON.stringify(watchedVideos.map(v => ({
+                id: v.id || null,
+                code: v.code || null,
+                title: videoTitle(v),
+                url: new URL(videoLink(v), location.origin).href,
+                date: v.date,
+            })), null, 2);
             const blob = new Blob([data], {type: 'application/json'});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1139,13 +801,7 @@
                     if (!videoCode) return;
 
                     if (!watchedCodes.has(videoCode)) {
-                        watchedVideos.push({
-                            id: null,
-                            code: videoCode,
-                            title: 'Imported from history',
-                            url: url.split('#')[0],
-                            date: new Date().toISOString()
-                        });
+                        watchedVideos.push(videoEntry({ code: videoCode, url }));
                         watchedCodes.add(videoCode);
                         imported++;
                     } else {
@@ -1165,13 +821,6 @@
             reader.readAsText(file);
         });
 
-        updateWatchedListModal();
-
-        setTimeout(() => {
-            modal.style.setProperty('display', 'none', 'important');
-            modal.style.setProperty('visibility', 'hidden', 'important');
-            modal.style.setProperty('pointer-events', 'none', 'important');
-        }, 100);
     }
 
     // ==================== Modal content updates ====================
@@ -1191,7 +840,7 @@
         list.innerHTML = ignoredVideos.map(video => `
             <li class="fhc-ignored-item">
                 <div class="fhc-ignored-item-title">
-                    <a href="${escapeHtml(video.url)}" target="_blank">${escapeHtml(video.title)}</a>
+                    <a href="${escapeHtml(videoLink(video))}" target="_blank">${escapeHtml(videoTitle(video))}</a>
                 </div>
                 <button class="fhc-remove-btn" data-video-id="${escapeHtml(video.id)}">Remove</button>
             </li>
@@ -1248,12 +897,13 @@
             return;
         }
 
-        const sortedVideos = [...watchedVideos].sort((a, b) => new Date(b.date) - new Date(a.date));
+        // Stored dates are all in one format, so they sort as text
+        const sortedVideos = [...watchedVideos].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
         list.innerHTML = sortedVideos.slice(0, 100).map(video => `
             <li class="fhc-ignored-item">
                 <div class="fhc-ignored-item-title">
-                    <a href="${escapeHtml(video.url)}" target="_blank">${escapeHtml(video.title)}</a>
+                    <a href="${escapeHtml(videoLink(video))}" target="_blank">${escapeHtml(videoTitle(video))}</a>
                 </div>
                 <button class="fhc-remove-btn" data-video-id="${escapeHtml(video.code || video.id || '')}">Remove</button>
             </li>
@@ -1398,7 +1048,7 @@
             <div class="fhc-donate-row">
                 <div class="fhc-donate-links">${linksHtml}</div>
                 <div class="fhc-donate-qr">
-                    <svg viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="${DONATE_QR_PATH}" fill="#000"/></svg>
+                    <svg viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="${qrPath(DONATE_QR)}" fill="#000"/></svg>
                     Monobank
                 </div>
             </div>
@@ -1453,10 +1103,17 @@
 
     // ==================== Data cleanup ====================
 
-    function cleanupWatchedList() {
+    // Format of the stored lists: 2 is the compact one (see videoEntry)
+    const DATA_VERSION = 2;
+
+    // Drops watched entries without an id or code and repeated ones. `upgrade` rewrites
+    // every entry of every list in the current format; it runs once, after an update
+    // that changed the format
+    function cleanupLists() {
+        const upgrade = GM_getValue('dataVersion', 1) < DATA_VERSION;
         const before = watchedVideos.length;
 
-        watchedVideos = watchedVideos.filter(v => v.id || v.code);
+        watchedVideos = watchedVideos.filter(v => v && (v.id || v.code));
 
         const seenCodes = new Set();
         const seenIds = new Set();
@@ -1467,9 +1124,20 @@
             return true;
         });
 
-        if (watchedVideos.length !== before) {
+        if (upgrade) watchedVideos = watchedVideos.map(videoEntry);
+
+        if (upgrade || watchedVideos.length !== before) {
             GM_setValue('watchedVideos', watchedVideos);
             console.log(`[FH Filter] Cleanup watched: ${before} → ${watchedVideos.length}`);
+        }
+
+        if (upgrade) {
+            // Ignored videos kept a link only: the code in it now stands for it
+            ignoredVideos = ignoredVideos.filter(Boolean).map(v => videoEntry({ ...v, code: v.code || extractVideoCode(v.url) }));
+            blockedChannels = blockedChannels.filter(Boolean).map(channelEntry);
+            GM_setValue('ignoredVideos', ignoredVideos);
+            GM_setValue('blockedChannels', blockedChannels);
+            GM_setValue('dataVersion', DATA_VERSION);
         }
     }
 
@@ -1512,12 +1180,9 @@
     }
 
     function init() {
-        cleanupWatchedList();
+        cleanupLists();
         rebuildLookups();
         createControlPanel();
-        createIgnoredListModal();
-        createBlockedChannelsModal();
-        createWatchedListModal();
         filterVideos();
         installIgnoreDelegate();
         observeVideoList();
